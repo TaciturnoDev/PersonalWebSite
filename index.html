@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taciturno</title>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Bootstrap (opcional) -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.2/css/bootstrap.min.css">
+
+  <!-- Devicon (ícones das skills) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- CSS separado -->
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Devicon (ícones das skills) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <!-- Font Awesome (ícones adicionais) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+  <canvas id="jarvis"></canvas>
+
+  <!-- header -->
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-mark"
+            style="width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ff0000, #7e0303,#ff0000);box-shadow:0 0 15px rgba(255,95,95,0.6);margin-right:12px">
+        </div>
+        <span class="logo-text">Math<span class="logo-dot">.Dev</span></span>
+      </div>
+
+      <nav>
+        <ul class="nav-links" style="display:flex;gap:40px;list-style:none;margin:0;padding:0">
+          <li><a href="#projetos" class="nav-link">Projetos</a></li>
+          <li><a href="#habilidades" style="color:#d6d6d6;text-decoration:none">Habilidades</a></li>
+          <li><a href="#formacao" style="color:#d6d6d6;text-decoration:none">Formação</a></li>
+          <li><a href="#contato" style="color:#d6d6d6;text-decoration:none">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions" style="display:flex;gap:12px;align-items:center">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+    🌙
+</button>
+
+
+
+        <a class="btn ghost" href="https://www.linkedin.com/in/math-menezes-07101b329/" target="_blank" style="padding:8px 18px;border-radius:10px;background:linear-gradient(45deg,#0087e0a4,#0084ff);
+          border:1px solid rgba(255, 255, 255, 0.719);color:#ffffff;text-decoration:none">Linkedin</a>
+        <a class="btn primary" href="https://github.com/TaciturnoDev" target="_blank" style="padding:8px 18px;border-radius:10px;background:linear-gradient(45deg,#7a0808,#ff0000);
+          border:1px solid rgba(255, 243, 243, 0.863);color:#fff;text-decoration:none">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- conteúdo -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-left">
+        <span class="breadcrumb" style="color:#9b0000">Portfólio</span>
+        <h1 class="title" style="font-size:52px;margin:15px 0">Eu sou Math, <span id="changing-text" class="fade"
+            style="color:rgb(223,10,10);text-shadow:0 0 10px rgba(223,10,10,0.6)">Desenvolvedor</span></h1>
+        <p class="description" style="font-size:22px;color:#cfcfcf;line-height:1.7;margin-bottom:25px">
+          Bem-vindo ao Taciturno, uma carta de apresentação.<br>
+          Sou Desenvolvedor, trabalho diverso e estou sempre em aprendizado<br>
+          HTML, CSS, PHP, JavaScript, SQL, node<br>
+          Desenvolvimento web completo, Desenvolvedor Java.
+          <br>
+          API com Slim Framework. Ajax, JQuery, SASS, Bootstrap.
+          <br>
+          Aqui você encontra meus projetos e meios de contato.
+        </p>
+
+        <div class="tags" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px">
+          <span style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:999px">Java</span>
+          <span style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:999px">HTML</span>
+          <span style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:999px">CSS</span>
+          <span style="background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:999px">JavaScript</span>
+        </div>
+
+        <div class="hero-actions" style="display:flex;gap:15px">
+          <a href="https://github.com/TaciturnoDev?tab=repositories" target="_blank" class="btn primary"
+            style="padding:10px 18px;border-radius:10px;background:linear-gradient(45deg,#7a0808,#ff0000);color:#fff;text-decoration:none">Ver
+            mais Projetos</a>
+          <a href="#contato" class="btn ghost"
+            style="padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);color:#d8d8d8;text-decoration:none">Entrar
+            em Contato</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <h3>Resumo rápido</h3>
+        <ul style="font-size:20px;color:#d0d0d0;padding-left:20px">
+          <li>Foco em back-end e front-end.</li>
+          <li>Experiência prática com análise de dados e dashboards.</li>
+          <li>Boa comunicação, Organização, SQL e versionamento com Git.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+
+    <div class="section-container">
+      <!-- <h2 style="font-size:28px; text-align:center; color:white; margin-bottom: 40px;">Meus Projetos</h2> -->
+      <div class="section-title centered carrossel-titulo">
+        <h2>Meus Projetos</h2>
+        <span class="section-line"></span>
+      </div>
+
+
+      <div class="carousel-3d-container">
+
+        <button class="carousel-3d-button" id="btn-prev">&#10094;</button>
+
+        <div class="carousel-3d" id="carousel3d">
+
+          <div class="item" style="background-image: url('imagens/proj1.png');"></div>
+          <div class="item" style="background-image: url('imagens/proj2.png');"></div>
+          <div class="item" style="background-image: url('imagens/proj3.png');"></div>
+          <div class="item" style="background-image: url('imagens/proj4.jpg');"></div>
+          <div class="item" style="background-image: url('imagens/proj5.png');"></div>
+
+        </div>
+
+        <button class="carousel-3d-button" id="btn-next">&#10095;</button>
+
+
+      </div>
+
+  </section>
+
+
+  <!--<div class="image-overlay">
+  <span class="close-btn">&times;</span>
+  <img src="">
+</div> -->
+
+  <div class="image-overlay" id="imageOverlay">
+    <span class="close-btn">&times;</span>
+
+    <button class="overlay-nav overlay-prev">&#10094;</button>
+    <img id="overlayImg" src="">
+    <button class="overlay-nav overlay-next">&#10095;</button>
+  </div>
+
+
+  <!-- Carrossel -->
+  <!-- <script src="carrossel.js"></script> -->
+
+  <footer>
+    <p>&copy; 2023 Taciturno. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JS separado -->
+  <script src="jarvis.js">
+
+    /* CARROSSEL SCRIPT */
+
+
+    let angle = 0;
+    const step = 360 / total;
+
+    function atualizarPosicoes() {
+      images.forEach((img, i) => {
+        const rot = step * i + angle;
+        img.style.transform = `
+        rotateY(${rot}deg)
+        translateZ(350px)
+    `;
+      });
+    }
+
+    // Botões corretos
+    document.getElementById("next").onclick = () => {
+      angle -= step;
+      atualizarPosicoes();
+    };
+
+    document.getElementById("prev").onclick = () => {
+      angle += step;
+      atualizarPosicoes();
+    };
+
+    atualizarPosicoes();
+  </script>
+
+
+
+  <section class="skills-section" id="habilidades">
+
+    <div class="section-title">
+      <h2>Habilidades</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="skills-container">
+
+      <!-- Front-end -->
+      <div class="skill-card">
+        <h3>Front-end</h3>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <i class="devicon-html5-plain colored"></i>
+            <span>HTML</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="devicon-css3-plain colored"></i>
+            <span>CSS</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="devicon-javascript-plain colored"></i>
+            <span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back-end -->
+      <div class="skill-card">
+        <h3>Back-end</h3>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <i class="devicon-java-plain colored"></i>
+            <span>Java</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="devicon-php-plain colored"></i>
+            <span>PHP</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="devicon-mysql-plain colored"></i>
+            <span>MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ferramentas -->
+      <div class="skill-card">
+        <h3>Ferramentas</h3>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <i class="devicon-git-plain colored"></i>
+            <span>Git</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="devicon-github-original colored"></i>
+            <span>GitHub</span>
+          </div>
+
+          <div class="skill-item">
+            <i class="fa-solid fa-server xampp-icon"></i>
+            <span>XAMPP</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <section id="formacao" class="education-section">
+
+    <div class="section-container">
+      <!-- Título centralizado -->
+      <h2 class="section-title centered educacao-titulo">
+        Formação
+        <span class="section-line"></span>
+      </h2>
+
+      <div class="education-grid">
+
+        <!-- Graduação -->
+        <div class="education-card">
+          <div class="edu-header">
+            <i class="fas fa-graduation-cap edu-icon"></i>
+            <h3>Graduação</h3>
+          </div>
+
+          <div class="edu-item">
+            <h4>Análise e Desenvolvimento de Sistemas</h4>
+            <br>
+
+            <span class="edu-status ongoing">Em andamento</span>
+            <br><br>
+
+            <p>
+              Previsão de conclusão:
+              <strong>1º semestre de 2027</strong>
+              <br>
+            </p>
+
+            <p>
+              Instituição:
+              <strong>Centro Universitário Estácio</strong>
+              <br>
+            </p>
+
+            <p class="edu-desc">
+              Formação contínua com foco em desenvolvimento web,
+              back-end e Análise de dados.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cursos -->
+       <div class="education-card">
+          <div class="edu-header">
+            <i class="fas fa-layer-group edu-icon"></i>
+            <h3>Cursos & Especializações</h3>
+          </div>
+
+          <ul class="edu-list">
+            <li>
+              <span>
+                Desenvolvimento Web Completo<br>
+                <small>Udemy</small>
+              </span>
+              <span class="edu-status done">Concluído</span>
+            </li>
+
+            <li>
+              <span>
+                Java Completo: Do Zero ao Profissional + Projetos<br>
+                <small>Udemy</small>
+              </span>
+              <span class="edu-status done">Concluído</span>
+            </li>
+
+            <li>
+              <span>
+                Java PRO + Projetos<br>
+                <small>Udemy</small>
+              </span>
+              <span class="edu-status ongoing">Em andamento</span>
+            </li>
+
+            <li>
+              <span>
+                Formação Plena em Análise e Ciência de Dados<br>
+                <small>Udemy</small>
+              </span>
+              <span class="edu-status ongoing">Em andamento</span>
+            </li>
+
+            <li>
+              <span>
+                Arquitetura de Redes<br>
+                <small>Udemy</small>
+              </span>
+              <span class="edu-status done">Concluído</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+  </section>
+
+  <section class="contact-section" id="contato">
+    <div class="contact-header">
+      <h2>Entre em Contato</h2>
+      <span>Fale comigo por WhatsApp ou e-mail</span>
+    </div>
+
+    <div class="contact-grid">
+
+     <!-- CONTATO DIRETO -->
+<div class="contact-card">
+  <h3>Contato direto</h3>
+
+  <div class="direct-contact">
+
+    <!-- Botão WhatsApp -->
+    <a href="https://wa.me/558592215390" target="_blank" class="whatsapp-btn">
+      Iniciar conversa no WhatsApp
+    </a>
+
+    <!-- Área QR Code -->
+    <div class="qr-wrapper">
+
+      <div class="qr-title">WhatsApp direto</div>
+      <div class="qr-subtitle">Escaneie o QR Code abaixo</div>
+
+      <div class="qr-divider"></div>
+
+      <img src="imagens/Qr-code.jpg" alt="QR Code WhatsApp">
+
+      <div class="qr-hint">
+        Abra a câmera do celular para iniciar a conversa
+      </div>
+
+      <div class="qr-badge">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+   <!-- ENVIAR EMAIL -->
+<!-- ESTA SEÇÃO ESTÁ CORRETA -->
+
+   <!-- CONTATO DIRETO -->
+<div class="contact-card">
+  <h3>Contato direto</h3>
+
+  <div class="direct-contact">
+
+    <!-- FORMULÁRIO DE EMAIL -->
+    <form 
+      action="backend/enviar-email.php" 
+      method="POST" 
+      class="contact-form"
+    >
+      <input
+        type="text"
+        name="nome"
+        placeholder="Seu nome"
+        required
+      >
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Seu email"
+        required
+      >
+
+      <textarea
+        name="mensagem"
+        placeholder="Sua mensagem"
+        required
+      ></textarea>
+
+      <button type="submit" class="submit-btn">
+        Enviar mensagem
+      </button>
+    </form>
+  </div>
+</div>
+
+
+ <script>
+
+  const toggleBtn = document.getElementById('theme-toggle');
+const body = document.body;
+
+// estado inicial
+if (localStorage.getItem('theme') === 'light') {
+    body.classList.add('light-mode');
+    toggleBtn.textContent = '☀️';
+}
+
+toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('light-mode');
+
+    const isLight = body.classList.contains('light-mode');
+    toggleBtn.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+  </script>
+
+  <footer>
+    <p>&copy; 2023 Taciturno. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="jarvis.js"></script>
+  <script src="carrossel.js"></script>
+  <script src="contato.js"></script>
+
+
+</body>
+
+</html>

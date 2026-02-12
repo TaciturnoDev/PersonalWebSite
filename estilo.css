@@ -1,0 +1,1428 @@
+/* ---------- BASE ---------- */
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+}
+
+/* Fundo escuro global */
+body {
+  background: radial-gradient(#250505, rgb(24,7,7));
+  background-attachment: fixed;
+  transition: padding-left 0.35s ease;
+  padding-left: 260px; /* espaço reservado quando Jarvis está na jaula */
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* quando Jarvis ocupar a tela (liberdade) tiramos o padding */
+body.jarvis-ativo {
+  padding-left: 0 !important;
+}
+
+/* ---------- HEADER ---------- */
+.header{
+  width:100%;
+  position:fixed;
+  height:100px;
+  left:0;top:0;
+  z-index:100;
+  background: linear-gradient(90deg,#0b0e13,#0d1017);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.nav-container{
+  font-size: 18px;
+  max-width:1400px;margin:auto;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;
+}
+.logo-text{font-size:160%;font-weight:600;color:#fff}
+.logo-dot{color:#ff0000;opacity:.7}
+
+
+
+/* ---------- HERO / LAYOUT ---------- */
+.hero{ padding:160px 40px 90px; color:#fff; min-height: calc(100vh - 200px); }
+.hero-container { max-width:1400px;margin:auto; display:grid; grid-template-columns:1.2fr 0.8fr; gap:60px; align-items:center; }
+
+/* card resumo */
+.hero-right { background: linear-gradient(160deg,#583d3d,#641010); padding:30px; border-radius:20px; border:1px solid rgba(255,255,255,0.08); box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+
+/* footer fixo */
+footer{width:100%; background:#222; color:#fff; text-align:center; padding:10px 0; position:fixed; left:0; bottom:0; z-index:200;}
+
+/* ---------- JARVIS (canvas) ---------- */
+#jarvis {
+  position: fixed;
+  top: 0;
+  left: 0;             /* jaula visível na lateral */
+  width: 260px;
+  height: calc(100vh - 110px); /* fica entre header e footer visualmente */
+  background: transparent; /* desenho fica no canvas; fundo transparente */
+  z-index: 9999;
+  pointer-events: none;
+  transition: all 0.35s ease;
+}
+
+/* no modo liberdade o JS define tamanho 100vw/100vh - aqui só estilo, não obrigatório */
+#jarvis.fullscreen { left: 0; top: 0; width: 100vw; height: 100vh; }
+
+/* estética do botão (container colocado via JS, mas deixo classe caso queira HTML) */
+.jarvis-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10001;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #8b0000;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255,0,0,0.5);
+  font-weight:600;
+}
+
+/* alguns ajustes responsivos */
+@media (max-width:900px){
+  body{ padding-left: 180px; }
+  #jarvis{ width: 180px; }
+  body.jarvis-ativo{ padding-left: 0; } /* quando liberdade, remove */
+}
+
+/* garante área principal transparente (evita sobreposição branca) */
+
+/* AJUSTE TROCA DE TEMA */
+ /*.hero, section, main { background: transparent !important; } */
+
+
+/* ===============================
+   PROJETOS — CARROSSEL (CORRIGIDO)
+   =============================== */
+
+#projetos {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  padding: 120px 0 160px;
+}
+
+/* título igual habilidades */
+.section-title.centered.carrossel-titulo {
+  max-width: 1100px;
+  margin: 0 auto 70px;
+  text-align: center;
+  font-size: 22px;
+}
+
+/* container externo — TRAVA O LAYOUT */
+.carousel-3d-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 360px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1400px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* estrutura giratória */
+.carousel-3d {
+  width: 380px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(.22,.61,.36,1);
+}
+
+/* cards */
+.carousel-3d .item {
+  position: absolute;
+  width: 340px;
+  height: 230px;
+  border-radius: 16px;
+
+  background-size: cover;
+  background-position: center;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  transition:
+    transform 0.8s ease,
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    box-shadow 0.6s ease;
+}
+
+/* item central */
+.carousel-3d .item.center {
+  transform: scale(1.08);
+  box-shadow: 0 20px 70px rgba(0,0,0,0.75);
+  z-index: 5;
+}
+
+/* botões */
+.carousel-3d-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  transition: 0.3s;
+}
+
+#btn-prev { left: 0; }
+#btn-next { right: 0; }
+
+.carousel-3d-button:hover {
+  transform: translateY(-50%) scale(1.15);
+  background: rgba(255,255,255,0.12);
+  color: #ff1a1a;
+}
+
+/* ===== MODO EXPANDIDO ===== */
+.carousel-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* trava o body */
+body.carousel-open {
+  overflow: hidden;
+}
+
+/* carrossel expandido */
+.carousel-expanded .carousel-3d {
+  transform: scale(1.4);
+}
+
+
+/* Overlay desligado por padrão */
+.image-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay ativo */
+.image-overlay.active {
+  display: flex;
+}
+
+/* Imagem expandida */
+.image-overlay img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+}
+/* ===============================
+   OVERLAY — SETAS DE NAVEGAÇÃO
+   =============================== */
+
+.image-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.image-overlay.active {
+  display: flex;
+}
+
+.image-overlay img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 16px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+}
+
+/* botão fechar */
+.image-overlay .close-btn {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  z-index: 10001;
+  transition: 0.3s;
+}
+
+.image-overlay .close-btn:hover {
+  color: #ff1a1a;
+}
+
+/* setas */
+.overlay-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10001;
+
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: white;
+  font-size: 46px;
+  padding: 14px 18px;
+  border-radius: 14px;
+
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+
+  transition: 
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.overlay-nav:hover {
+  background: rgba(255,255,255,0.15);
+  color: #ff1a1a;
+  transform: translateY(-50%) scale(1.15);
+}
+
+.overlay-prev {
+  left: 40px;
+}
+
+.overlay-next {
+  right: 40px;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .overlay-nav {
+    font-size: 36px;
+    padding: 10px 14px;
+  }
+
+  .overlay-prev {
+    left: 15px;
+  }
+
+  .overlay-next {
+    right: 15px;
+  }
+}
+
+/* css para habilidades */ 
+
+/* ---------- SKILLS (CORRIGIDO) ---------- */
+
+.skills-section {
+  padding: 120px 0;
+}
+
+/* título padrão reutilizável */
+.section-title {
+  max-width: 1100px;
+  margin: 0 auto 70px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.section-line {
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: #c0392b;
+  margin: 12px auto 0;
+}
+
+/* container dos cards */
+.skills-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  
+}
+
+/* card */
+.skill-card {
+  background: linear-gradient(190deg, rgba(10,10,10,0.95), rgba(167, 167, 167, 0.95));
+  border-radius: 18px;
+  padding: 35px 30px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.skill-card h3 {
+  margin-bottom: 30px;
+  font-size: 20px;
+  padding-bottom: 05px;  /* posição dos itens */
+  position: relative;
+  font-size: 30px;
+}
+
+.skill-card h3::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #c0392b;
+  margin: 10px auto 0;
+}
+
+/* ícones */
+.skills-icons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.xampp-icon {
+  color: #fb7a24; /* laranja próximo ao XAMPP */
+}
+
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;  /* espaço entre os itens */
+  
+}
+
+.skill-item i {
+  font-size: 48px;
+  filter: drop-shadow(0 0 6px rgba(192, 57, 43, 0.35));
+}
+
+.skill-item span {
+  font-size: 24px;
+}
+
+/* responsivo */
+@media (max-width: 900px) {
+  .skills-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ====== EDUCAÇÃO ====== */
+
+.section-title.centered.educacao-titulo {
+  max-width: 1100px;
+  margin: 0 auto 70px;
+  text-align: center;
+  font-size: 35px;
+}
+
+
+  .education-section {
+  padding: 120px 0 160px;
+}
+
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+
+.education-card:hover {
+  box-shadow: 0 0 0 1px rgba(192, 57, 43, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Cabeçalho */
+.edu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.edu-header i {
+  font-size: 3.5rem;
+  color: #c0392b;
+}
+
+.edu-header h3 {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+/* Graduação */
+.edu-item h4 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.edu-item p {
+  font-size: 1.25rem;
+  color: #cfcfcf;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.edu-desc {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  color: #bdbdbd;
+}
+
+/* Lista de cursos */
+.edu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.edu-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+ 
+}
+
+.edu-list li:last-child {
+  border-bottom: none;
+}
+
+.edu-list span {
+  font-size: 1.25rem;
+  color: #e0e0e0;
+}
+
+.edu-list small {
+  font-size: 0.95rem;
+  color: #9e9e9e;
+}
+
+/* Status */
+.edu-status {
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.edu-status.ongoing {
+  background: rgba(241, 196, 15, 0.2);
+  color: #f1c40f;
+  font-size: 1.25rem;
+  padding-top: 4px;
+}
+
+.edu-status.done {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+}
+
+/* ===============================
+   EDUCAÇÃO – AJUSTES FINAIS
+   =============================== */
+
+/* Título centralizado corretamente */
+
+
+.section-title.centered2 {
+  text-align: center;
+  margin: 90px 60px auto 60px;
+  position: relative;
+  padding: 80px 0px;
+}
+
+.section-title.centered .section-line {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: #c0392b;
+  margin: 12px auto 30px;
+}
+
+/* Grid lado a lado */
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho dos cards */
+.edu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.edu-icon {
+  font-size: 1.4rem;
+  color: #c0392b;
+}
+
+/* Card refinado, sem exagero */
+.education-card {
+  background: linear-gradient(
+    160deg,
+    rgba(32, 32, 32, 0.96),
+    rgba(92, 92, 92, 0.96)
+  );
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: #ffffff;
+}
+ 
+.education-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 25, 0, 0.4);
+}
+
+
+
+/* ===============================
+   CONTATO
+   =============================== */
+
+.contact-section {
+  padding: 80px 6%;
+}
+
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.contact-header h2 {
+  font-size: 32px;
+}
+
+.contact-header span {
+  color: #9aa4b2;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 30px;
+  backdrop-filter: blur(12px);
+}
+
+.contact-card h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* CONTATO DIRETO */
+.direct-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.whatsapp-btn {
+  text-decoration: none;
+  text-align: center;
+  background: rgba(37, 211, 102, 0.15);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  color: #25d366;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+  background: rgba(37, 211, 102, 0.3);
+  transform: translateY(-2px);
+}
+
+.qr-box span {
+  color: #9aa4b2;
+  font-size: 14px;
+}
+
+.qr-placeholder {
+  margin-top: 12px;
+  height: 180px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+
+/* FORM */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+}
+
+.input-group div {
+  flex: 1;
+}
+
+label {
+  font-size: 13px;
+  color: #9aa4b2;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+}
+
+textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+button {
+  margin-top: 10px;
+  align-self: flex-start;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+.qr-placeholder img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+}
+
+
+
+
+
+/* ======================================================
+   RESPONSIVIDADE UNIFICADA (PROJETOS + EDUCAÇÃO)
+   Comportamento igual a HABILIDADES
+   ====================================================== */
+
+   @media (max-width: 1024px) {
+
+  /* PROJETOS */
+  .section-title.centered.carrossel-titulo {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 60px;
+    max-width: 1100px;
+    text-align: center;
+  }
+
+  /* FORMAÇÃO */
+  .section-title.centered.educacao-titulo {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 60px;
+    max-width: 1100px;
+    text-align: center;
+  }
+
+  /* GRID EDUCAÇÃO */
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+
+  /* 🔴 REMOVE O DESLOCAMENTO GLOBAL */
+  body {
+    padding-left: 0 !important;
+  }
+
+  /* 🔴 JARVIS NÃO EMPURRA LAYOUT NO RESPONSIVO */
+  #jarvis {
+    width: 0;
+  }
+
+  /* 🔴 PROJETOS NÃO EXPANDE ALÉM DA TELA */
+  #projetos {
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+  }
+
+  /* 🔴 CONTAINER 3D NÃO ULTRAPASSA O VIEWPORT */
+  .carousel-3d-container {
+    width: 100%;
+  }
+
+  /* 🔴 TÍTULOS CENTRALIZADOS DE VERDADE */
+  .section-title.centered.carrossel-titulo,
+  .section-title.centered.educacao-titulo {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  /* EDUCAÇÃO EM COLUNA */
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ======================================================
+   COMPORTAMENTO UNIFICADO — IGUAL AO HABILIDADES
+   ====================================================== */
+
+@media (max-width: 1280px) {
+
+  /* Jarvis deixa de empurrar o layout */
+  body {
+    padding-left: 0 !important;
+  }
+
+  /* Jarvis vira apenas visual (não estrutural) */
+  #jarvis {
+    width: 0;
+    pointer-events: none;
+  }
+
+  /* Garante que TODAS as sections se comportem igual */
+  section {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Remove qualquer largura artificial */
+  #projetos,
+  .carousel-3d-container {
+    width: 100%;
+  }
+
+}
+
+
+/* ===============================
+   CONTATO DIRETO – QR CODE
+   =============================== */
+
+.qr-wrapper {
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.65)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 22px rgba(255, 0, 0, 0.18),
+    inset 0 0 14px rgba(255, 255, 255, 0.05);
+  max-width: 260px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Título do QR */
+.qr-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+/* Subtítulo */
+.qr-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+/* Imagem do QR */
+.qr-wrapper img {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px;
+}
+
+/* Badge WhatsApp */
+.qr-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #25d366;
+  color: #000;
+  border-radius: 50%;
+  padding: 7px;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(37, 211, 102, 0.6);
+}
+
+/* Texto de instrução */
+.qr-hint {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: 10px;
+}
+
+/* Linha divisória elegante */
+.qr-divider {
+  width: 60%;
+  height: 1px;
+  margin: 18px auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+}
+
+/* Hover sutil (premium, sem exagero) */
+.qr-wrapper:hover {
+  box-shadow:
+    0 0 30px rgba(21, 255, 0, 0.28),
+    inset 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+.send-btn {
+  color: red;
+}
+
+/* ===============================
+   RESPONSIVO
+   =============================== */
+
+@media (max-width: 768px) {
+  .qr-wrapper {
+    max-width: 100%;
+  }
+
+  .qr-wrapper img {
+    width: 140px;
+  }
+}
+
+
+
+/* =========================
+   BOTÃO TEMA
+========================= */
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+/* =========================
+   TEMA PADRÃO (ESCuro)
+========================= 
+body {
+  background: #0d0d0d;
+  color: #eaeaea;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #000, #8b0000);
+}
+ */
+
+/* ===============================
+   AJUSTES VISUAIS – MODO CLARO
+   =============================== */
+
+/* ===============================
+   NAVBAR – CORRIGIDO (PRETO REAL)
+   =============================== */
+body.light-mode nav,
+body.light-mode .navbar {
+    background: #ffffff;
+}
+
+body.light-mode .navbar a,
+body.light-mode .navbar .nav-link,
+body.light-mode .navbar .nav-item a {
+    color: #000000 !important;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+/* remove efeito de "desabilitado" visual */
+body.light-mode .navbar .disabled,
+body.light-mode .navbar .nav-link.disabled {
+    color: #000000 !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+}
+
+/* link ativo */
+body.light-mode .navbar .active,
+body.light-mode .navbar .nav-link.active {
+    color: #b11226 !important;
+}
+
+/* hover */
+body.light-mode .navbar a:hover {
+    color: #b11226 !important;
+}
+
+/* ===============================
+   CTA / ENTRAR EM CONTATO
+   =============================== */
+body.light-mode .cta-secondary,
+body.light-mode .link-contato,
+body.light-mode .btn-secondary,
+body.light-mode a[href*="contato"] {
+    color: #c40000 !important;
+    font-weight: 600;
+}
+
+/* ===============================
+   RESUMO RÁPIDO – VERMELHO
+   =============================== */
+
+/* ===============================
+   CARDS – PRATA + VERMELHO (DIVIDIDO)
+   =============================== */
+body.light-mode .card,
+body.light-mode .box,
+body.light-mode .skill-card {
+    background: linear-gradient(
+        120deg,
+        #eeeeee 0%,
+        #ffffff 45%,
+        #ffcccc 55%,
+        #ff0000 100%
+    );
+    border: 2px solid #8b0000;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* títulos */
+body.light-mode .card h1,
+body.light-mode .card h2,
+body.light-mode .card h3 {
+    color: #8b0000 !important;
+}
+
+/* ===============================
+   BORDA CARMESIM – ANIMAÇÃO PREMIUM
+   =============================== */
+body.light-mode .card::before,
+body.light-mode .box::before,
+body.light-mode .skill-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        #6e0000,
+        #ff1a1a,
+        #ff4d4d,
+        #6e0000
+    );
+    background-size: 300% 300%;
+    animation: borderFlow 3s linear infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes borderFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* hover com pulso */
+body.light-mode .card:hover,
+body.light-mode .box:hover,
+body.light-mode .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 34px rgba(139, 0, 0, 0.35);
+}
+
+/* TEXTO DINÂMICO – NÃO FIXAR COR (permite JS controlar) */
+body.light-mode .typing-text,
+body.light-mode .dynamic-text,
+body.light-mode .highlight-text {
+    color: inherit !important;
+}
+
+/* ===============================
+   FIM MUDAÇAS TEMA CLARO CARDS
+   =============================== */
+
+   /* ===============================
+   EFEITO METÁLICO – ÁREA PRATA
+   =============================== */
+body.light-mode .card::after,
+body.light-mode .box::after,
+body.light-mode .skill-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,0.8) 45%,
+        rgba(255,255,255,0.4) 50%,
+        transparent 60%
+    );
+    background-size: 200% 100%;
+    animation: metalShine 4s ease-in-out infinite;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+@keyframes metalShine {
+    0%   { background-position: -150% 0; }
+    100% { background-position: 150% 0; }
+}
+
+
+/* ===============================
+   GLASS EFFECT – MODO CLARO
+   =============================== */
+body.light-mode .card,
+body.light-mode .box,
+body.light-mode .skill-card {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.08),
+        inset 0 1px 1px rgba(255,255,255,0.6);
+}
+/* ===============================
+   FIM EFEITO METÁLICO – ÁREA PRATA
+   =============================== */
+
+   /* ===============================
+   CORREÇÃO DE TEXTO – MODO CLARO
+   =============================== */
+
+body.light-mode .card,
+body.light-mode .box,
+body.light-mode .skill-card {
+    color: #111 !important;
+}
+
+body.light-mode .card h1,
+body.light-mode .card h2,
+body.light-mode .card h3,
+body.light-mode .card h4,
+body.light-mode .card p,
+body.light-mode .card span,
+body.light-mode .card li,
+body.light-mode .box h1,
+body.light-mode .box h2,
+body.light-mode .box h3,
+body.light-mode .box p,
+body.light-mode .skill-card h1,
+body.light-mode .skill-card h2,
+body.light-mode .skill-card h3,
+body.light-mode .skill-card p {
+    color: #111 !important;
+}
+
+/* ===============================
+   CORREÇÃO DE TEXTO – MODO CLARO
+   =============================== */
+
+
+body.light-mode .card h1,
+body.light-mode .card h2,
+body.light-mode .card h3,
+body.light-mode .card h4,
+body.light-mode .card p,
+body.light-mode .card span,
+body.light-mode .card li,
+body.light-mode .box h1,
+body.light-mode .box h2,
+body.light-mode .box h3,
+body.light-mode .box p,
+body.light-mode .skill-card h1,
+body.light-mode .skill-card h2,
+body.light-mode .skill-card h3,
+body.light-mode .skill-card p {
+    color: #111 !important;
+}
+
+/* ===============================
+   FUNDO GLOBAL – MODO CLARO
+   =============================== */
+body.light-mode {
+    background: #f4f4f4 !important;
+    color: #000000 !important;
+}
+
+/* ===============================
+   HEADER / NAVBAR – RESET MODO CLARO
+   =============================== */
+
+body.light-mode header,
+body.light-mode .header,
+body.light-mode nav,
+body.light-mode .navbar {
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+body.light-mode header * {
+    color: #111 !important;
+}
+
+/* ===============================
+   NAV LINKS – PRETO REAL
+   =============================== */
+body.light-mode .navbar a,
+body.light-mode .navbar .nav-link {
+    color: #111 !important;
+    opacity: 1 !important;
+}
+
+/* ============================
+   CORREÇÕES FINAS - MODO CLARO
+   ============================ */
+
+/* Garante contraste correto nos cards */
+body.light-mode .card,
+body.light-mode .card * {
+    color: #000 !important;
+}
+
+
+
+
+/* Garante que apenas a navbar seja afetada pelo tema */
+body.light-mode header,
+body.light-mode nav {
+    background: #ffffff !important;
+}
+
+/* Impede vazamento de estilos globais */
+body.light-mode section,
+body.light-mode main {
+    background: transparent !important;
+}
+
+
+/* ============================
+   AJUSTES FINAIS - MODO CLARO
+   ============================ */
+
+body.light-mode .education-card {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(255, 255, 255, 0.37)
+  );
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: #000000;
+}
+body.light-mode .education-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 25, 0, 0.4);
+}
+
+
+/* 2. TEXTO PRINCIPAL (bem-vindo até tecnologias) em PRETO */
+body.light-mode .hero,
+body.light-mode .hero p,
+body.light-mode .hero span,
+body.light-mode .hero li,
+body.light-mode .hero small {
+    color: #000 !important;
+}
+
+/* 3. RESUMO RÁPIDO – volta ao vermelho vibrante */
+body.light-mode .hero-right {
+    background: linear-gradient(135deg, #ff0000, #630000) !important;
+    color: #000000 !important;
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.45);
+}
+
+/* 4. FORMAÇÃO – textos internos legíveis */
+
+body.light-mode .education-card h3,
+body.light-mode .education-card p,
+body.light-mode .education-card span {
+    color: #000000 !important;
+}
+
+
+
+
+
+
+/* ============================
+   AJUSTES FINAIS - MODO CLARO
+   ============================ */
+
+
+body.light-mode .formacao-card {
+    border: 2px solid #d10000 !important;
+    box-shadow: 0 0 12px rgba(209, 0, 0, 0.3);
+    border-radius: 12px;
+}
+
+/* 2. TEXTO PRINCIPAL (bem-vindo até tecnologias) em PRETO */
+body.light-mode .hero,
+body.light-mode .hero p,
+body.light-mode .hero span,
+body.light-mode .hero li,
+body.light-mode .hero small {
+    color: #000000 !important;
+}
+
+
+/* 5. CONTATO DIRETO (WhatsApp) – sem transparência e legível */
+
+body.light-mode .contact-card,
+body.light-mode .contact-card * {
+    background: #ffffff !important;
+    color: #000 !important;
+    opacity: 1 !important;
+    
+}
+
+
+body.light-mode .direct-contact,
+body.light-mode .direct-contact * {
+    background: #fff!important;
+    color: #000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode .direct-contact input,
+body.light-mode .direct-contact textarea {
+    background: #ffffff !important;
+    color: #000 !important;
+    border: 1px solid #c60000 !important;
+}
+
+body.light-mode .direct-contact input::placeholder,
+body.light-mode .direct-contact textarea::placeholder {
+    color: #666 !important;
+}
+
+body.light-mode .submit-btn {
+    background: #c60000 !important;
+    color: #ffffff !important;
+}
+
+
+/* ===============================
+   texto colorido – modo claro
+   =============================== */
+   body.light-mode .hero h1,
+body.light-mode .hero h1 span:first-child {
+    color: #000000 !important;
+}
